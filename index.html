@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Putri 🤍</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+/* Container */
+.container {
+    text-align: center;
+    background: rgba(255,255,255,0.15);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 420px;
+    z-index: 2;
+}
+
+/* Input & Button */
+input {
+    padding: 12px;
+    width: 80%;
+    border-radius: 25px;
+    border: none;
+    outline: none;
+    margin-top: 15px;
+    text-align: center;
+}
+
+button {
+    padding: 10px 25px;
+    margin-top: 15px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    background: white;
+    color: #7b2ff7;
+    font-weight: bold;
+}
+
+.hidden { display: none; }
+
+.fade {
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(15px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* Sakura */
+.sakura {
+    position: absolute;
+    top: -50px;
+    font-size: 20px;
+    animation: fall linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Aurora trail */
+.aurora {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(255,0,150,0.6), rgba(0,255,255,0.4), transparent);
+    animation: fadeOut 1s forwards;
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; transform: scale(2); }
+}
+
+/* Credit */
+.credit {
+    margin-top: 20px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div id="login">
+        <h2>Masukkan Nama 🤍</h2>
+        <input type="text" id="nama" placeholder="Ketik namamu...">
+        <br>
+        <button onclick="cekNama()">Masuk</button>
+        <p id="error" style="color:#ffdede;"></p>
+    </div>
+
+    <div id="content" class="hidden">
+        <h2 id="text" class="fade"></h2>
+        <div id="credit" class="credit hidden">By Aqil Hayyan</div>
+    </div>
+</div>
+
+<audio id="bgMusic" preload="auto" controls="">
+    <source src="takterganti.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let step = 0;
+
+function playMusic() {
+    const music = document.getElementById("bgMusic");
+    music.volume = 0;
+    music.play();
+
+    let fade = setInterval(() => {
+        if (music.volume < 1) {
+            music.volume += 0.05;
+        } else {
+            clearInterval(fade);
+        }
+    }, 200);
+}
+
+function cekNama() {
+    const nama = document.getElementById("nama").value.trim();
+    const music = document.getElementById("bgMusic");
+
+    if (nama === "Putri") {
+
+        // Paksa browser load dulu
+        music.load();
+
+        // Play setelah siap
+        music.play().then(() => {
+            console.log("Music started");
+        }).catch(err => {
+            console.log("Play error:", err);
+        });
+
+        document.getElementById("login").classList.add("hidden");
+        document.getElementById("content").classList.remove("hidden");
+
+        tampilPesan();
+
+    } else {
+        document.getElementById("error").innerText = "Maaf, hanya Putri yang bisa masuk 🤍";
+    }
+}
+
+function tampilPesan() {
+    const pesan = [
+        "Aku tau apa yang kamu alami itu berat banget... dan itu bukan salah kamu sama sekali.",
+        "Kamu berhak dihargai, kamu berhak merasa aman, dan kamu pantas diperlakukan dengan baik.",
+        "Yang kuat yah, aku ada disini. Kamu gak perlu khawatir, kamu gak sendirian 🤍"
+    ];
+
+    if (step < pesan.length) {
+        const textElement = document.getElementById("text");
+        textElement.classList.remove("fade");
+        void textElement.offsetWidth;
+        textElement.innerText = pesan[step];
+        textElement.classList.add("fade");
+        step++;
+        setTimeout(tampilPesan, 5000);
+    } else {
+        document.getElementById("credit").classList.remove("hidden");
+    }
+}
+
+/* Sakura falling - auto start dari awal */
+function startSakura() {
+    setInterval(() => {
+        const sakura = document.createElement("div");
+        sakura.classList.add("sakura");
+        sakura.innerText = "🌸";
+
+        sakura.style.left = Math.random() * 100 + "vw";
+        sakura.style.animationDuration = (6 + Math.random() * 6) + "s";
+        sakura.style.fontSize = (16 + Math.random() * 10) + "px";
+        sakura.style.opacity = Math.random();
+
+        document.body.appendChild(sakura);
+
+        setTimeout(() => {
+            sakura.remove();
+        }, 12000);
+    }, 400);
+}
+
+/* Aurora touch effect */
+document.addEventListener("touchmove", createAurora);
+document.addEventListener("mousemove", createAurora);
+
+function createAurora(e) {
+    const aurora = document.createElement("div");
+    aurora.classList.add("aurora");
+    aurora.style.left = (e.pageX - 40) + "px";
+    aurora.style.top = (e.pageY - 40) + "px";
+    document.body.appendChild(aurora);
+
+    setTimeout(() => {
+        aurora.remove();
+    }, 1000);
+}
+
+// Jalankan sakura dari awal halaman dibuka
+startSakura();
+
+</script>
+
+</body>
+</html>
